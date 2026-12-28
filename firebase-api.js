@@ -7,8 +7,8 @@
  */
 
 const FIRESTORE_CONFIG = {
-  projectId: 'AUTH_PROJECT_ID',
-  apiKey: 'AUTH_API_KEY',
+  projectId: 'pengurusan-koku-skpbk',
+  apiKey: 'AIzaSyBdR941LrBKevTcoGmoM5uzbfwc4mlWIw0',
   get baseUrl() {
     return `https://firestore.googleapis.com/v1/projects/${this.projectId}/databases/(default)/documents/`;
   }

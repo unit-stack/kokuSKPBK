@@ -1,0 +1,272 @@
+<style>
+  /* ==== css file === */
+  body {
+    font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    background-color: #edeff2;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  /* Lapisan lut sinar lembut apabila gambar latar belakang digunakan */
+  body.has-custom-bg::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(244, 247, 251, 0.88);
+    backdrop-filter: blur(3px);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  #appShell {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-shadow {
+    box-shadow: 0 4px 20px -2px rgba(11, 37, 69, 0.07), 0 1px 4px -1px rgba(11, 37, 69, 0.04);
+    border: 2px solid #c59b27 !important; /* Border tepi warna kuning/emas */
+    overflow: hidden;
+  }
+
+  /* Pastikan semua kotak kad sentiasa berada di tengah (center) walau berubah saiz paparan */
+  .view-section > .card-shadow,
+  .view-section > div > .card-shadow {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Pastikan semua paparan modal sentiasa berada tepat di tengah skrin (horizontal & vertical) */
+  [id$="Modal"] {
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 1rem;
+  }
+
+  [id$="Modal"] > div {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    border: 2px solid #c59b27 !important;
+    overflow: hidden;
+  }
+
+  /* Header semua paparan modal: warna biru korporat (#0b2545) & border bawah kuning/emas (#c59b27) */
+  [id$="Modal"] .card-header-corporate,
+  [id$="Modal"] > div > div.border-b:first-child {
+    background-color: #0b2545 !important;
+    color: #ffffff !important;
+    border-bottom: 2px solid #c59b27 !important;
+  }
+
+  [id$="Modal"] .card-header-corporate h2,
+  [id$="Modal"] .card-header-corporate h3,
+  [id$="Modal"] > div > div.border-b:first-child h2,
+  [id$="Modal"] > div > div.border-b:first-child h3 {
+    color: #ffffff !important;
+  }
+
+  [id$="Modal"] .card-header-corporate p,
+  [id$="Modal"] > div > div.border-b:first-child p {
+    color: rgba(219, 234, 254, 0.9) !important;
+  }
+
+  [id$="Modal"] .card-header-corporate i,
+  [id$="Modal"] > div > div.border-b:first-child i {
+    color: #c59b27 !important;
+  }
+
+  [id$="Modal"] .card-header-corporate button,
+  [id$="Modal"] > div > div.border-b:first-child button {
+    color: #bfdbfe !important;
+  }
+
+  [id$="Modal"] .card-header-corporate span[id$="CountBadge"],
+  [id$="Modal"] > div > div.border-b:first-child span[id$="CountBadge"] {
+    background-color: rgba(197, 155, 39, 0.2) !important;
+    color: #fde68a !important;
+    border: 1px solid rgba(197, 155, 39, 0.5) !important;
+  }
+
+  /* Lebar kotak di halaman Data Unit sama penuh seperti halaman Data Murid */
+  #view-unit > div {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #view-unit .card-shadow {
+    width: 100% !important;
+  }
+
+  /* Kad ringkasan di Halaman Utama & Statistik Admin: lebar penuh seperti asal tetapi align center */
+  #view-utama .grid > .card-shadow,
+  #view-statistik .grid > .card-shadow {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  #view-utama .grid > .card-shadow > div:last-child,
+  #view-statistik .grid > .card-shadow > div:first-child {
+    text-align: center !important;
+  }
+
+  /* Header kotak kad dengan warna seperti submenu (biru korporat #0b2545) */
+  .view-section .card-shadow > div.border-b:first-child {
+    background-color: #0b2545;
+    color: #ffffff;
+    margin: -1.5rem -1.5rem 1rem -1.5rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 2px solid #c59b27 !important;
+  }
+
+  .view-section .card-shadow > div.border-b:first-child h2,
+  .view-section .card-shadow > div.border-b:first-child h3 {
+    color: #ffffff !important;
+  }
+
+  .view-section .card-shadow > div.border-b:first-child p {
+    color: rgba(219, 234, 254, 0.9) !important;
+  }
+
+  .view-section .card-shadow > div.border-b:first-child i {
+    color: #c59b27 !important;
+  }
+
+  /* Sesuaikan badge jumlah di dalam header kad */
+  .view-section .card-shadow > div.border-b:first-child span[id$="CountBadge"] {
+    background-color: rgba(197, 155, 39, 0.2) !important;
+    color: #fde68a !important;
+    border: 1px solid rgba(197, 155, 39, 0.5);
+  }
+
+  /* Gaya header biru korporat (#0b2545) & garis emas untuk Modal & Kad khas */
+  .card-header-corporate {
+    background-color: #0b2545 !important;
+    color: #ffffff !important;
+    border-bottom: 2px solid #c59b27 !important;
+  }
+
+  .card-header-corporate h2,
+  .card-header-corporate h3 {
+    color: #ffffff !important;
+  }
+
+  .card-header-corporate p {
+    color: rgba(219, 234, 254, 0.9) !important;
+  }
+
+  .card-header-corporate i {
+    color: #c59b27 !important;
+  }
+
+  .card-header-corporate span[id$="CountBadge"] {
+    background-color: rgba(197, 155, 39, 0.2) !important;
+    color: #fde68a !important;
+    border: 1px solid rgba(197, 155, 39, 0.5);
+  }
+
+  /* Border kuning/emas & header biru korporat dikekalkan pada semua kad termasuk Utama & Admin */
+
+  /* Sembunyikan scrollbar pada tab sub-menu mudah alih */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Scrollbar kemas */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  /* Gaya visual automatik untuk semua medan wajib (required) */
+  input[required]:not([readonly]):not(:disabled),
+  select[required]:not(:disabled),
+  textarea[required]:not(:disabled) {
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  /* Warna MERAH jika medan wajib belum dipilih atau diisi */
+  input[required]:not([readonly]):not(:disabled):invalid,
+  select[required]:not(:disabled):invalid,
+  textarea[required]:not(:disabled):invalid,
+  .field-required-empty {
+    border: 1.5px solid #ef4444 !important;
+    background-color: #fef2f2 !important;
+  }
+
+  /* Warna HIJAU jika medan wajib telah selesai dipilih atau diisi */
+  input[required]:not([readonly]):not(:disabled):valid,
+  select[required]:not(:disabled):valid,
+  textarea[required]:not(:disabled):valid,
+  .field-required-filled {
+    border: 1.5px solid #10b981 !important;
+    background-color: #ecfdf5 !important;
+  }
+
+  /* Kesan fokus yang sepadan */
+  input[required]:not([readonly]):not(:disabled):invalid:focus,
+  select[required]:not(:disabled):invalid:focus,
+  textarea[required]:not(:disabled):invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+    outline: none;
+  }
+
+  input[required]:not([readonly]):not(:disabled):valid:focus,
+  select[required]:not(:disabled):valid:focus,
+  textarea[required]:not(:disabled):valid:focus {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2) !important;
+    outline: none;
+  }
+
+  /* Gaya warna KUNING untuk semua medan filter dropdown */
+  select[id^="filter"] {
+    background-color: #fef9c3 !important;
+    border: 1.5px solid #eab308 !important;
+    color: #0b2545 !important;
+    font-weight: 600 !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  select[id^="filter"]:focus {
+    background-color: #fef08a !important;
+    border-color: #ca8a04 !important;
+    box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.28) !important;
+    outline: none;
+  }
+
+  /* Border KUNING/EMAS untuk semua butang BIRU (bg-primary / bg-primaryLight) */
+  button.bg-primary,
+  button.bg-primaryLight,
+  a.bg-primary {
+    border: 2px solid #c59b27 !important;
+  }
+
+  /* Border BIRU KORPORAT untuk semua butang KUNING/EMAS (bg-accent / bg-amber-*) */
+  button.bg-accent,
+  button.bg-amber-400,
+  button.bg-amber-500,
+  a.bg-accent {
+    border: 2px solid #0b2545 !important;
+  }
+</style>

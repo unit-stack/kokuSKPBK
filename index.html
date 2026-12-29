@@ -4,15 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Sistem Pengurusan Kokurikulum Sekolah</title>
-  <!-- Konfigurasi PWA (Progressive Web App) -->
-  <meta name="theme-color" content="#0b2545">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
+  <!-- Meta Tag PWA untuk Pemasangan di Telefon Pintar -->
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="e-Kokurikulum">
+  <meta name="apple-mobile-web-app-title" content="Kokurikulum">
   <link id="pwaManifestLink" rel="manifest" href="manifest.json">
-  <link id="appleTouchIconLink" rel="apple-touch-icon" href="manifest.json">
-  <link id="faviconLink" rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20512%20512'%3E%3Crect%20width%3D'512'%20height%3D'512'%20rx%3D'112'%20fill%3D'%230b2545'%2F%3E%3Cpath%20d%3D'M256%20120L80%20208l176%2088%20144-72v96h32v-112L256%20120z'%20fill%3D'%23c59b27'%2F%3E%3Cpath%20d%3D'M144%20256v80c0%2024%2050%2056%20112%2056s112-32%20112-56v-80l-112%2056-112-56z'%20fill%3D'%23ffffff'%2F%3E%3C%2Fsvg%3E">
+  <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+  <link id="faviconLink" rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <!-- Google Fonts: Plus Jakarta Sans & Inter (Gaya Rasmi KPM) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,49 +22,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <!-- html2pdf.js untuk Jana Laporan PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
-  <!-- KONFIGURASI API GOOGLE APPS SCRIPT (Untuk GitHub Pages) -->
-  <script>
-    // Gantikan URL di bawah dengan URL Web App Deployment Google Apps Script anda
-    window.GAS_API_URL = 'https://script.google.com/macros/s/AKfycbznMzY8csf9tgLaFfN_mAo0nyrtPJs7WZixU8H-6IRivfYn2rm6zn2qKn3n6DkVErDs1w/exec';
-
-    // Lapisan keserasian (polyfill) supaya google.script.run terus berfungsi di GitHub Pages
-    if (typeof google === 'undefined' || !google.script || !google.script.run) {
-      window.google = window.google || {};
-      window.google.script = window.google.script || {};
-
-      function createGasRunner(successHandler, failureHandler) {
-        return new Proxy({}, {
-          get: function(_, prop) {
-            if (prop === 'withSuccessHandler') {
-              return function(fn) { return createGasRunner(fn, failureHandler); };
-            }
-            if (prop === 'withFailureHandler') {
-              return function(fn) { return createGasRunner(successHandler, fn); };
-            }
-            return function() {
-              const args = Array.prototype.slice.call(arguments);
-              fetch(window.GAS_API_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: prop, args: args })
-              })
-              .then(res => res.json())
-              .then(data => {
-                if (typeof successHandler === 'function') successHandler(data);
-              })
-              .catch(err => {
-                if (typeof failureHandler === 'function') failureHandler(err);
-                else console.error('Ralat API GAS:', prop, err);
-              });
-            };
-          }
-        });
-      }
-
-      window.google.script.run = createGasRunner(null, null);
-    }
-  </script>
 
   <script>
     tailwind.config = {
@@ -85,8 +39,7 @@
     }
   </script>
 
-  <!-- Gaya & Skrip dimuatkan secara dinamik untuk GitHub Pages -->
-  <div id="external-css-slot"></div>
+  <link rel="stylesheet" href="css.css">
 </head>
 <body class="text-slate-800 antialiased selection:bg-primary selection:text-white pb-20 lg:pb-0">
   <div id="appShell" class="min-h-screen flex flex-col">
@@ -1193,7 +1146,7 @@
               <div class="lg:col-span-4 space-y-6">
                 <div class="bg-white/95 rounded-2xl card-shadow p-6 border border-slate-100">
                   <div class="mb-4 border-b border-slate-100 pb-3">
-                    <h2 class="text-lg font-bold text-primary">Daftar Murid Baharu</h2>
+                    <h2 class="text-lg font-bold text-primary">Daftar Murid</h2>
                     <p class="text-xs text-slate-500">Masukkan butiran murid dan keahlian unit kokurikulum.</p>
                   </div>
 
@@ -1301,8 +1254,8 @@
                       <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
                         <th class="py-3 px-3 w-12">Bil</th>
                         <th class="py-3 px-3">Nama &amp; Jantina</th>
-                        <th class="py-3 px-3">Kelas</th>
-                        <th class="py-3 px-3">Unit</th>
+                        <th class="py-3 px-3">Tahun / Kelas</th>
+                        <th class="py-3 px-3">Unit Kokurikulum</th>
                         <th class="py-3 px-3 text-right">Tindakan</th>
                       </tr>
                     </thead>
@@ -2284,40 +2237,14 @@
 
   </div>
 
-  <!-- Pemuat fail berasingan (css.html & script.html - script5.html) untuk GitHub Pages -->
-  <script>
-    (async function loadPartialsForGitHub() {
-      // Muatkan css.html
-      try {
-        const cssRes = await fetch('css.html');
-        if (cssRes.ok) {
-          document.getElementById('external-css-slot').innerHTML = await cssRes.text();
-        }
-      } catch (e) { console.warn('Gagal memuatkan css.html:', e); }
-
-      // Muatkan script.html hingga script5.html mengikut urutan
-      const scripts = ['script.html', 'script2.html', 'script3.html', 'script4.html', 'script5.html'];
-      for (const file of scripts) {
-        try {
-          const res = await fetch(file);
-          if (!res.ok) continue;
-          const html = await res.text();
-          // Ekstrak kandungan di dalam tag <script>...</script>
-          const match = html.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
-          if (match && match[1]) {
-            const s = document.createElement('script');
-            s.textContent = match[1];
-            document.body.appendChild(s);
-          }
-        } catch (e) {
-          console.warn('Gagal memuatkan ' + file + ':', e);
-        }
-      }
-
-      // Cetusan semula DOMContentLoaded supaya inisialisasi berjalan selepas semua skrip siap
-      document.dispatchEvent(new Event('DOMContentLoaded'));
-      window.dispatchEvent(new Event('DOMContentLoaded'));
-    })();
+  <!-- Adapter Firebase Firestore (Pengganti google.script.run untuk GitHub Pages) -->
+  <script src="firebase-api.js"></script>
+  <!-- Skrip Modul Aplikasi -->
+  <script src="script.js"></script>
+  <script src="script2.js"></script>
+  <script src="script3.js"></script>
+  <script src="script4.js"></script>
+  <script src="script5.js"></script>
 
     // Pendaftaran Service Worker untuk sokongan PWA & Auto-Refresh versi baharu
     if ('serviceWorker' in navigator) {

@@ -1,4 +1,4 @@
-// ==================== MODUL: DATA MURID ====================
+  // ==================== MODUL: DATA MURID ====================
   function loadMuridData() {
     google.script.run
       .withSuccessHandler(function(res) {
@@ -146,8 +146,7 @@
             <div class="mt-1">${jBadge}</div>
           </td>
           <td class="py-3 px-3 text-xs">
-            <div class="font-semibold text-slate-700">${escapeHtml(m.tahun)}</div>
-            <div class="text-slate-500">${escapeHtml(m.kelas)}</div>
+            <div class="font-semibold text-slate-700">${escapeHtml(m.kelas || '-')}</div>
           </td>
           <td class="py-3 px-3">
             <div class="flex flex-wrap gap-1">
@@ -451,8 +450,8 @@
             </div>
           </td>
           <td class="py-3 px-3 text-right">
-            <button type="button" onclick="confirmDeleteGuru('${g.firebase_id}', '${safeName}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors">
-              <i class="ph ph-trash"></i> Padam
+            <button type="button" onclick="confirmDeleteGuru('${g.firebase_id}', '${safeName}')" title="Padam Guru" aria-label="Padam Guru" class="inline-flex items-center justify-center p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-sm transition-colors">
+              <i class="ph ph-trash"></i>
             </button>
           </td>
         </tr>

@@ -35,12 +35,12 @@
     border: 2px solid #c59b27 !important; /* Border tepi warna kuning/emas */
     overflow: hidden;
   }
-
-  /* Pastikan semua kotak kad sentiasa berada di tengah (center) walau berubah saiz paparan */
+  /* Pastikan semua kotak kad tidak center align (guna penjajaran kiri) */
   .view-section > .card-shadow,
   .view-section > div > .card-shadow {
-    margin-left: auto;
-    margin-right: auto;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
   }
 
   /* Pastikan semua paparan modal sentiasa berada tepat di tengah skrin (horizontal & vertical) */
@@ -48,43 +48,53 @@
     align-items: center !important;
     justify-content: center !important;
     padding: 1rem;
-  }
-
-  [id$="Modal"] > div {
-    margin-left: auto !important;
-    margin-right: auto !important;
-    border: 2px solid #c59b27 !important;
-    overflow: hidden;
-  }
-
-  /* Header semua paparan modal: warna biru korporat (#0b2545) & border bawah kuning/emas (#c59b27) */
+  /* Header semua paparan page & paparan modal: warna biru korporat (#0b2545) & border bawah kuning/emas (#c59b27) */
+  .view-section .card-shadow > div.border-b:first-child,
   [id$="Modal"] .card-header-corporate,
   [id$="Modal"] > div > div.border-b:first-child {
     background-color: #0b2545 !important;
     color: #ffffff !important;
     border-bottom: 2px solid #c59b27 !important;
+    text-align: left !important;
   }
 
+  .view-section .card-shadow > div.border-b:first-child h2,
+  .view-section .card-shadow > div.border-b:first-child h3,
   [id$="Modal"] .card-header-corporate h2,
   [id$="Modal"] .card-header-corporate h3,
   [id$="Modal"] > div > div.border-b:first-child h2,
   [id$="Modal"] > div > div.border-b:first-child h3 {
     color: #ffffff !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
   }
 
+  .view-section .card-shadow > div.border-b:first-child p,
   [id$="Modal"] .card-header-corporate p,
   [id$="Modal"] > div > div.border-b:first-child p {
     color: rgba(219, 234, 254, 0.9) !important;
+    text-align: left !important;
   }
 
+  .view-section .card-shadow > div.border-b:first-child i,
   [id$="Modal"] .card-header-corporate i,
   [id$="Modal"] > div > div.border-b:first-child i {
     color: #c59b27 !important;
   }
+  /* Kad ringkasan di Halaman Utama & Statistik Admin: penjajaran kiri (tidak center align) */
+  #view-utama .grid > .card-shadow,
+  #view-statistik .grid > .card-shadow,
+  .view-section .grid > div.rounded-2xl {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
 
-  [id$="Modal"] .card-header-corporate button,
-  [id$="Modal"] > div > div.border-b:first-child button {
-    color: #bfdbfe !important;
+  #view-utama .grid > .card-shadow > div:last-child,
+  #view-statistik .grid > .card-shadow > div:first-child,
+  .view-section .grid > div.rounded-2xl > div {
+    text-align: left !important;
   }
 
   [id$="Modal"] .card-header-corporate span[id$="CountBadge"],
@@ -92,6 +102,34 @@
     background-color: rgba(197, 155, 39, 0.2) !important;
     color: #fde68a !important;
     border: 1px solid rgba(197, 155, 39, 0.5) !important;
+  }
+
+  /* Susunan header modal di paparan mobile: lencana bilangan di paling bawah, tanda X di atas kanan */
+  @media (max-width: 639px) {
+    #kehadiranHistoryModal .card-header-corporate,
+    #laporanArchiveModal .card-header-corporate,
+    #pajskListModal .card-header-corporate {
+      position: relative;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 0.5rem !important;
+      padding-right: 3rem !important;
+    }
+
+    #kehadiranHistoryModal .card-header-corporate > div:last-child,
+    #laporanArchiveModal .card-header-corporate > div:last-child,
+    #pajskListModal .card-header-corporate > div:last-child {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    #kehadiranHistoryModal .card-header-corporate button,
+    #laporanArchiveModal .card-header-corporate button,
+    #pajskListModal .card-header-corporate button {
+      position: absolute !important;
+      top: 0.875rem !important;
+      right: 1rem !important;
+    }
   }
 
   /* Lebar kotak di halaman Data Unit sama penuh seperti halaman Data Murid */
@@ -268,5 +306,79 @@
   button.bg-amber-500,
   a.bg-accent {
     border: 2px solid #0b2545 !important;
+  }
+
+  /* =====================================================================
+   * GAYA JADUAL SERAGAM: SENARAI MURID BERDAFTAR & SENARAI GURU PENASIHAT
+   * (Flex mengikut penuh saiz paparan skrin, gaya seperti Rekod Kehadiran Terdahulu)
+   * ===================================================================== */
+  #view-murid .overflow-x-auto,
+  #view-guru .overflow-x-auto {
+    width: 100%;
+    max-width: 100%;
+    max-height: 65vh;
+    overflow-x: auto;
+    overflow-y: auto;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 0.75rem; /* rounded-xl */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  #view-murid .overflow-x-auto table,
+  #view-guru .overflow-x-auto table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: auto;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  #view-murid .overflow-x-auto thead,
+  #view-guru .overflow-x-auto thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  #view-murid .overflow-x-auto thead tr,
+  #view-guru .overflow-x-auto thead tr {
+    background-color: #f8fafc !important;
+    color: #475569 !important;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  #view-murid .overflow-x-auto th,
+  #view-murid .overflow-x-auto td,
+  #view-guru .overflow-x-auto th,
+  #view-guru .overflow-x-auto td {
+    padding: 0.75rem 0.625rem;
+    vertical-align: middle;
+    word-break: break-word;
+    white-space: normal;
+  }
+
+  /* Paparan Mobile: Kekal flex mengikut lebar skrin telefon dengan padding & font kompak */
+  @media (max-width: 767px) {
+    #view-murid .overflow-x-auto table,
+    #view-guru .overflow-x-auto table {
+      width: 100% !important;
+      min-width: 0 !important;
+      font-size: 11px !important;
+    }
+
+    #view-murid .overflow-x-auto th,
+    #view-murid .overflow-x-auto td,
+    #view-guru .overflow-x-auto th,
+    #view-guru .overflow-x-auto td {
+      padding: 0.5rem 0.35rem !important;
+      white-space: normal !important;
+      word-break: break-word;
+    }
   }
 </style>

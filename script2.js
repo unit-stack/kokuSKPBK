@@ -374,14 +374,119 @@
           closeAttListModal();
           loadKehadiranList();
         } else {
-          showToast((res && res.message) || 'Gagal menyimpan kehadiran.', 'error');
+          showToast((res && res.message) || 'Gagal menyimpan rekod kehadiran.', 'error');
         }
       })
       .withFailureHandler(function(err) {
         hideLoading();
         showToast('Ralat: ' + err.message, 'error');
       })
-      .saveKehadiran({ tarikh, perjumpaan, unit, tahun, rekod });
+      .saveKehadiran({
+        tarikh: tarikh,
+        perjumpaan: perjumpaan,
+        unit: unit,
+        tahun: tahun,
+        rekod: rekod
+      });
+  }
+
+  function updateLaporanUnitDropdown() {
+    const katEl = document.getElementById('laporan_kategori');
+    const sel = document.getElementById('laporan_unit');
+    if (!katEl || !sel) return;
+
+    const kat = katEl.value;
+    const filtered = globalUnitList
+      .filter(u => !kat || isSameText(u.kategori, kat))
+      .map(u => u.nama_unit)
+      .sort((a, b) => a.localeCompare(b, 'ms', { sensitivity: 'base' }));
+
+    sel.innerHTML = '<option value="">Pilih Unit...</option>' +
+      filtered.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+
+    checkLaporanStatus();
+  }
+
+  function onLaporanUnitChange() {
+    checkLaporanStatus();
+  }
+
+  function openLaporanGuruModal() {
+    const katEl = document.getElementById('laporan_kategori');
+    const unitEl = document.getElementById('laporan_unit');
+    const modal = document.getElementById('laporanGuruModal');
+    const subtitle = document.getElementById('laporanGuruModalSubtitle');
+    const container = document.getElementById('laporanGuruChecklistContainer');
+
+    const kat = katEl ? katEl.value : '';
+    const unit = unitEl ? unitEl.value : '';
+
+    if (!unit) {
+      showToast('Sila pilih Unit Kokurikulum terlebih dahulu.', 'error');
+      return;
+    }
+
+    const fieldMap = {
+      'Unit Beruniform': 'unit_beruniform',
+      'Kelab & Persatuan': 'kelab_persatuan',
+      'Sukan & Permainan': 'sukan_permainan'
+    };
+    const fieldKey = fieldMap[kat];
+
+    const matchedGuru = globalGuruList
+      .filter(g => {
+        if (fieldKey) return isSameText(g[fieldKey], unit);
+        return isSameText(g.unit_beruniform, unit) || isSameText(g.kelab_persatuan, unit) || isSameText(g.sukan_permainan, unit);
+      })
+      .sort((a, b) => (a.nama || '').localeCompare((b.nama || ''), 'ms', { sensitivity: 'base' }));
+
+    if (subtitle) {
+      subtitle.textContent = `Tandakan guru penasihat ${unit} yang hadir bagi perjumpaan ini.`;
+    }
+
+    const existingText = (document.getElementById('laporan_guru') || {}).value || '';
+    const existingSet = new Set(
+      existingText.split(',').map(s => s.trim().toLowerCase()).filter(Boolean)
+    );
+
+    if (container) {
+      if (matchedGuru.length === 0) {
+        container.innerHTML = `<p class="py-6 text-center text-xs text-slate-400">Tiada guru penasihat berdaftar bagi unit ${escapeHtml(unit)}.</p>`;
+      } else {
+        container.innerHTML = matchedGuru.map((g, idx) => {
+          const isChecked = existingSet.has((g.nama || '').trim().toLowerCase());
+          return `
+            <label class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors">
+              <input type="checkbox" class="laporan-guru-cb w-4 h-4 accent-primary rounded cursor-pointer shrink-0"
+                data-nama="${escapeHtml(g.nama)}" ${isChecked ? 'checked' : ''} onchange="updateLaporanGuruSelectedCount()">
+              <span class="text-xs sm:text-sm font-semibold text-primary">${escapeHtml(g.nama)}</span>
+            </label>
+          `;
+        }).join('');
+      }
+    }
+
+    updateLaporanGuruSelectedCount();
+
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function closeLaporanGuruModal() {
+    const modal = document.getElementById('laporanGuruModal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  function tickAllLaporanGuru(shouldTick) {
+    document.querySelectorAll('.laporan-guru-cb').forEach(cb => {
+      cb.checked = Boolean(shouldTick);
+    });
+    updateLaporanGuruSelectedCount();
   }
 
   function updateLaporanGuruSelectedCount() {
@@ -392,14 +497,16 @@
   }
 
   function applySelectedLaporanGuru() {
-    const selected = Array.from(document.querySelectorAll('.laporan-guru-cb:checked'))
-      .map(cb => cb.value.trim())
+    const selectedNames = Array.from(document.querySelectorAll('.laporan-guru-cb:checked'))
+      .map(cb => cb.dataset.nama)
       .filter(Boolean);
-    const txt = document.getElementById('laporan_guru');
-    if (txt) {
-      txt.value = selected.join(', ');
+
+    const textarea = document.getElementById('laporan_guru');
+    if (textarea) {
+      textarea.value = selectedNames.join(', ');
     }
     closeLaporanGuruModal();
+    showToast(`${selectedNames.length} guru penasihat dimasukkan ke dalam borang.`);
   }
 
   function renderLaporanTahunStatus(filledYears, attData) {
@@ -576,7 +683,7 @@
     preview.innerHTML = '';
 
     files.forEach((file, idx) => {
-      compressImageFile(file, 800, 0.75, function(base64) {
+      compressImageFile(file, 600, 0.65, function(base64) {
         laporanImagesBase64.push(base64);
         const div = document.createElement('div');
         div.className = 'relative rounded-xl overflow-hidden border border-slate-200 aspect-video bg-slate-100';
@@ -812,7 +919,7 @@
     if (preview) preview.innerHTML = '';
 
     files.forEach((file, idx) => {
-      compressImageFile(file, 800, 0.75, function(base64) {
+      compressImageFile(file, 600, 0.65, function(base64) {
         editLaporanImagesBase64.push(base64);
         renderEditLaporanImagePreview();
       });

@@ -1,4 +1,5 @@
-// ==================== MODUL PELIBATAN & PENCAPAIAN PAJSK KPM (script3)====================
+
+  // ==================== MODUL PELIBATAN & PENCAPAIAN PAJSK KPM (script3)====================
   let currentPajskTahunTab = 'Tahun 4';
   const selectedPajskMuridIds = new Set();
 
@@ -512,10 +513,15 @@
               <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(grp.peringkat)}</span>
             </div>
           </td>
-          <td class="py-3.5 px-3 text-center align-top" onclick="event.stopPropagation()">
-            <button type="button" onclick="confirmDeletePajskGroup(${groupIndex}, '${safeTitle}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors">
-              <i class="ph ph-trash"></i> Padam
-            </button>
+          <td class="py-3.5 px-3 text-center align-top whitespace-nowrap" onclick="event.stopPropagation()">
+            <div class="inline-flex items-center justify-center gap-1.5">
+              <button type="button" onclick="generatePajskPDF(currentPajskGroups[${groupIndex}].records)" title="Jana PDF" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary hover:bg-primaryLight text-white text-xs font-semibold shadow-xs transition-colors">
+                <i class="ph-fill ph-file-pdf text-accent"></i> PDF
+              </button>
+              <button type="button" onclick="confirmDeletePajskGroup(${groupIndex}, '${safeTitle}')" title="Padam" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors">
+                <i class="ph ph-trash"></i> Padam
+              </button>
+            </div>
           </td>
         </tr>
       `;

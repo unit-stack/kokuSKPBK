@@ -96,12 +96,6 @@
               <i class="ph-fill ph-folder-open text-xl"></i>
               <span>Fail Unit</span>
             </button>
-
-            <button type="button" onclick="switchMainGroup('admin')" id="menu-admin" class="main-menu-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10 transition-all">
-              <i class="ph-fill ph-shield-check text-xl"></i>
-              <span>Pentadbir (Admin)</span>
-              <i id="adminLockIcon" class="ph ph-lock-simple ml-auto text-sm text-blue-300"></i>
-            </button>
           </nav>
         </div>
 
@@ -125,8 +119,8 @@
           <!-- Jalur Emas Rasmi KPM di bahagian paling atas -->
           <div class="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary"></div>
 
-          <!-- Header Utama: Biru Korporat di Mobile, Putih Bersih di Desktop -->
-          <div class="bg-primary lg:bg-white/95 text-white lg:text-slate-800 backdrop-blur-md border-b border-primaryLight lg:border-slate-200/80 px-3.5 sm:px-6 py-2.5 lg:py-3 flex items-center justify-between gap-3">
+          <!-- Header Utama: Biru Korporat untuk Semua Paparan (Mobile, Tablet & Desktop) -->
+          <div class="bg-primary text-white border-b-2 border-accent px-3.5 sm:px-6 py-2.5 lg:py-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <button type="button" onclick="toggleSidebar()" aria-label="Buka Menu" class="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white active:scale-95 transition-all shrink-0">
                 <i class="ph ph-list text-xl"></i>
@@ -142,18 +136,23 @@
                 <p id="mobileHeaderSchoolName" class="lg:hidden text-[10px] font-bold uppercase tracking-wider text-accent truncate">
                   Sistem Kokurikulum Sekolah
                 </p>
-                <div id="topNavTitle" class="text-sm sm:text-base font-bold text-white lg:text-primary flex items-center gap-2 truncate">
-                  <i class="ph-fill ph-house text-accent lg:text-primary"></i> <span>Halaman Utama</span>
+                <div id="topNavTitle" class="text-sm sm:text-base font-bold text-white flex items-center gap-2 truncate">
+                  <i class="ph-fill ph-house text-accent"></i> <span>Halaman Utama</span>
                 </div>
               </div>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 lg:bg-emerald-50 text-emerald-200 lg:text-emerald-700 text-[11px] font-semibold border border-white/15 lg:border-emerald-200">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 lg:bg-emerald-500 animate-pulse"></span>
-                <span class="hidden sm:inline">Pangkalan Data Aktif</span>
-                <span class="sm:hidden">Aktif</span>
-              </span>
+              <button type="button" id="btnTopAdminLogin" onclick="openAdminLoginModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-accent hover:bg-amber-400 text-primary text-xs font-bold shadow-sm transition-all">
+                <i class="ph-fill ph-shield-check text-sm"></i>
+                <span class="hidden sm:inline">Log Masuk Admin</span>
+                <span class="sm:hidden">Admin</span>
+              </button>
+              <button type="button" id="btnTopAdminLogout" onclick="logoutAdmin()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition-all">
+                <i class="ph ph-sign-out text-sm"></i>
+                <span class="hidden sm:inline">Log Keluar Admin</span>
+                <span class="sm:hidden">Keluar</span>
+              </button>
             </div>
           </div>
 
@@ -221,7 +220,7 @@
 
           <!-- ==================== VIEW 0: HALAMAN UTAMA ==================== -->
           <section id="view-utama" class="view-section space-y-5 sm:space-y-6">
-            <div class="bg-gradient-to-br from-primary via-primary to-primaryLight text-white rounded-3xl card-shadow p-6 sm:p-8 border border-primaryLight relative overflow-hidden">
+            <div class="bg-gradient-to-br from-primary via-primary to-primaryLight text-white rounded-3xl card-shadow p-6 sm:p-8 border-2 border-accent relative overflow-hidden">
               <div class="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-accent/10 pointer-events-none"></div>
               <div class="max-w-2xl space-y-3.5 relative z-10">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-accent border border-accent/30 text-[11px] font-bold tracking-wide uppercase">
@@ -233,55 +232,30 @@
                 <p class="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
                   Urus Kehadiran Perjumpaan Mingguan, Laporan Perjumpaan Mingguan, Rekod Pelibatan &amp; Pencapaian serta pemantauan statistik unit kokurikulum.
                 </p>
-
-                <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 pt-2">
-                  <button type="button" onclick="openQuickModule('kehadiran')" class="inline-flex items-center justify-center sm:justify-start gap-2 px-5 py-3 rounded-xl bg-accent hover:bg-amber-400 text-primary text-xs sm:text-sm font-bold shadow-md active:scale-[0.99] transition-all">
-                    <i class="ph-fill ph-check-square-offset text-lg"></i>
-                    <span>Rekod Kehadiran</span>
-                  </button>
-                  <button type="button" onclick="openQuickModule('laporan')" class="inline-flex items-center justify-center sm:justify-start gap-2 px-5 py-3 rounded-xl bg-white/12 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-semibold active:scale-[0.99] transition-all">
-                    <i class="ph-fill ph-file-pdf text-lg text-accent"></i>
-                    <span>Laporan Perjumpaan</span>
-                  </button>
-                  <button type="button" onclick="switchMainGroup('pencapaian')" class="inline-flex items-center justify-center sm:justify-start gap-2 px-5 py-3 rounded-xl bg-white/12 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-semibold active:scale-[0.99] transition-all">
-                    <i class="ph-fill ph-trophy text-lg text-accent"></i>
-                    <span>Pelibatan &amp; Pencapaian</span>
-                  </button>
-                </div>
               </div>
             </div>
 
-            <!-- Kad Ringkasan Data -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-              <div class="bg-white/95 rounded-2xl card-shadow p-4 sm:p-5 border border-slate-200/80 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-2xl shrink-0">
-                  <i class="ph-fill ph-folders"></i>
-                </div>
-                <div>
-                  <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Unit Berdaftar</p>
-                  <p id="statWelcomeUnits" class="text-2xl font-extrabold text-primary">0</p>
-                </div>
-              </div>
+            <!-- Butang Akses Pantas (Menggantikan Kad Ringkasan) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              <button type="button" onclick="openQuickModule('kehadiran')" class="bg-primary hover:bg-primaryLight text-white border-2 border-accent rounded-2xl card-shadow p-5 sm:p-6 flex items-center justify-center gap-3 text-sm sm:text-base font-extrabold active:scale-[0.99] transition-all w-full">
+                <i class="ph-fill ph-check-square-offset text-2xl text-accent"></i>
+                <span>Rekod Kehadiran</span>
+              </button>
 
-              <div class="bg-white/95 rounded-2xl card-shadow p-4 sm:p-5 border border-slate-200/80 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl shrink-0">
-                  <i class="ph-fill ph-student"></i>
-                </div>
-                <div>
-                  <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Jumlah Murid</p>
-                  <p id="statWelcomeMurid" class="text-2xl font-extrabold text-primary">0</p>
-                </div>
-              </div>
+              <button type="button" onclick="openQuickModule('laporan')" class="bg-primary hover:bg-primaryLight text-white border-2 border-accent rounded-2xl card-shadow p-5 sm:p-6 flex items-center justify-center gap-3 text-sm sm:text-base font-extrabold active:scale-[0.99] transition-all w-full">
+                <i class="ph-fill ph-file-pdf text-2xl text-accent"></i>
+                <span>Laporan Perjumpaan</span>
+              </button>
 
-              <div class="bg-white/95 rounded-2xl card-shadow p-4 sm:p-5 border border-slate-200/80 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl shrink-0">
-                  <i class="ph-fill ph-chalkboard-teacher"></i>
-                </div>
-                <div>
-                  <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Guru Penasihat</p>
-                  <p id="statWelcomeGuru" class="text-2xl font-extrabold text-primary">0</p>
-                </div>
-              </div>
+              <button type="button" onclick="switchMainGroup('pencapaian')" class="bg-primary hover:bg-primaryLight text-white border-2 border-accent rounded-2xl card-shadow p-5 sm:p-6 flex items-center justify-center gap-3 text-sm sm:text-base font-extrabold active:scale-[0.99] transition-all w-full">
+                <i class="ph-fill ph-trophy text-2xl text-accent"></i>
+                <span>Pelibatan &amp; Pencapaian</span>
+              </button>
+
+              <button type="button" onclick="switchMainGroup('fail-unit')" class="bg-primary hover:bg-primaryLight text-white border-2 border-accent rounded-2xl card-shadow p-5 sm:p-6 flex items-center justify-center gap-3 text-sm sm:text-base font-extrabold active:scale-[0.99] transition-all w-full">
+                <i class="ph-fill ph-folder-open text-2xl text-accent"></i>
+                <span>Fail Unit</span>
+              </button>
             </div>
           </section>
 
@@ -602,7 +576,7 @@
           </section>
 
           <!-- ==================== VIEW 2B: PELIBATAN & PENCAPAIAN PAJSK KPM ==================== -->
-          <section id="view-pencapaian" class="view-section hidden space-y-6">
+          <section id="view-pencapaian" class="view-section hidden space-y-2">
             <!-- Butang Senarai Rekod Pelibatan & Pencapaian sejajar dengan kad di bawah -->
             <div class="max-w-4xl mx-auto w-full flex justify-end">
               <button type="button" onclick="openPajskListModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs font-semibold shadow-sm transition-colors shrink-0">
@@ -909,7 +883,7 @@
           </section>
 
           <!-- ==================== VIEW 2D: FAIL UNIT - CARTA ORGANISASI ==================== -->
-          <section id="view-carta-organisasi" class="view-section hidden space-y-6">
+          <section id="view-carta-organisasi" class="view-section hidden space-y-2">
             <!-- Butang Senarai Carta Organisasi Tersimpan di luar kad (atas kanan) -->
             <div class="max-w-4xl mx-auto w-full flex justify-end">
               <button type="button" onclick="openCartaListModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs font-semibold shadow-sm transition-colors shrink-0">
@@ -1086,47 +1060,24 @@
 
           <!-- ==================== VIEW 3: ADMIN - PENGURUSAN UNIT ==================== -->
           <section id="view-unit" class="view-section hidden space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div class="lg:col-span-4 bg-white/95 rounded-2xl card-shadow p-6 border border-slate-100 h-fit">
-                <div class="mb-4 border-b border-slate-100 pb-3">
-                  <h2 class="text-lg font-bold text-primary">Daftar Unit Kokurikulum</h2>
-                  <p class="text-xs text-slate-500">Tambah unit baharu mengikut kategori utama.</p>
-                </div>
-
-                <form id="formUnit" onsubmit="submitFormUnit(event)" class="space-y-4">
+            <div class="w-full max-w-5xl mx-auto">
+              <div class="bg-white/95 rounded-2xl card-shadow p-6 border border-slate-100 space-y-4 w-full">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                   <div>
-                    <label class="block text-xs font-semibold text-primary mb-1">Kategori <span class="text-red-500">*</span></label>
-                    <select id="kategori_unit" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-accent">
-                      <option value="">Pilih Kategori...</option>
-                      <option value="Unit Beruniform">Unit Beruniform</option>
-                      <option value="Kelab & Persatuan">Kelab &amp; Persatuan</option>
-                      <option value="Sukan & Permainan">Sukan &amp; Permainan</option>
-                    </select>
+                    <h3 class="text-lg font-bold text-primary">Senarai Unit Berdaftar</h3>
+                    <p class="text-xs text-slate-500">Dipaparkan secara automatik berdasarkan unit daripada data CSV murid &amp; guru.</p>
                   </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-primary mb-1">Nama Unit <span class="text-red-500">*</span></label>
-                    <input type="text" id="nama_unit" required placeholder="Contoh: Pengakap / Kelab STEM" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-accent">
-                  </div>
-                  <button type="submit" class="w-full py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-sm font-bold shadow-sm transition-colors">
-                    Daftar Unit
-                  </button>
-                </form>
-              </div>
-
-              <div class="lg:col-span-8 bg-white/95 rounded-2xl card-shadow p-6 border border-slate-100 space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <h3 class="text-lg font-bold text-primary">Senarai Unit Berdaftar</h3>
                   <span id="unitCountBadge" class="text-xs font-semibold bg-primary/10 text-primary px-3 py-1 rounded-full">0 Unit</span>
                 </div>
 
                 <div class="overflow-x-auto">
-                  <table class="w-full text-left border-collapse">
+                  <table class="w-full text-center border-collapse">
                     <thead>
-                      <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
-                        <th class="py-3 px-3 w-12">Bil</th>
-                        <th class="py-3 px-3">Kategori</th>
-                        <th class="py-3 px-3">Nama Unit</th>
-                        <th class="py-3 px-3 text-right">Tindakan</th>
+                      <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200 text-center">
+                        <th class="py-3 px-3 w-12 text-center">Bil</th>
+                        <th class="py-3 px-3 text-center">Kategori</th>
+                        <th class="py-3 px-3 text-center">Nama Unit</th>
+                        <th class="py-3 px-3 text-center">Bil. Ahli</th>
                       </tr>
                     </thead>
                     <tbody id="tableUnitBody" class="divide-y divide-slate-100 text-sm">
@@ -1146,7 +1097,7 @@
               <div class="lg:col-span-4 space-y-6">
                 <div class="bg-white/95 rounded-2xl card-shadow p-6 border border-slate-100">
                   <div class="mb-4 border-b border-slate-100 pb-3">
-                    <h2 class="text-lg font-bold text-primary">Daftar Murid</h2>
+                    <h2 class="text-lg font-bold text-primary">Daftar Murid Baharu</h2>
                     <p class="text-xs text-slate-500">Masukkan butiran murid dan keahlian unit kokurikulum.</p>
                   </div>
 
@@ -1683,16 +1634,21 @@
     <!-- ==================== MODAL REKOD KEHADIRAN TERDAHULU ==================== -->
     <div id="kehadiranHistoryModal" onclick="if(event.target === this) closeKehadiranHistoryModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
       <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col overflow-hidden border-2 border-accent">
-        <div class="card-header-corporate -mx-6 -mt-6 px-6 py-4 flex items-center justify-between gap-3 shrink-0">
-          <div>
-            <h3 class="text-base sm:text-lg font-bold text-primary flex items-center gap-2">
-              <i class="ph-fill ph-clock-counter-clockwise text-accentDark"></i> Rekod Kehadiran Terdahulu
-            </h3>
-            <p class="text-xs text-slate-500 mt-0.5">Semak, kemaskini atau padam rekod kehadiran yang telah diisi.</p>
+        <div class="card-header-corporate -mx-6 -mt-6 px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-3 shrink-0">
+          <div class="flex items-start justify-between gap-3 w-full lg:w-auto">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-primary flex items-center gap-2">
+                <i class="ph-fill ph-clock-counter-clockwise text-accentDark"></i> Rekod Kehadiran Terdahulu
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Semak, kemaskini atau padam rekod kehadiran yang telah diisi.</p>
+            </div>
+            <button type="button" onclick="closeKehadiranHistoryModal()" class="lg:hidden p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-white/10 shrink-0">
+              <i class="ph ph-x text-lg"></i>
+            </button>
           </div>
           <div class="flex items-center gap-2">
             <span id="attHistoryModalCountBadge" class="text-xs font-semibold bg-primary/10 text-primary px-2.5 py-1 rounded-full whitespace-nowrap">0 Rekod</span>
-            <button type="button" onclick="closeKehadiranHistoryModal()" class="p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-white/10">
+            <button type="button" onclick="closeKehadiranHistoryModal()" class="hidden lg:inline-flex p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-white/10">
               <i class="ph ph-x text-lg"></i>
             </button>
           </div>
@@ -1743,16 +1699,21 @@
     <!-- ==================== MODAL ARKIB LAPORAN & CETAKAN PDF ==================== -->
     <div id="laporanArchiveModal" onclick="if(event.target === this) closeLaporanArchiveModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
       <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col overflow-hidden border-2 border-accent">
-        <div class="card-header-corporate -mx-6 -mt-6 px-6 py-4 flex items-center justify-between gap-3 shrink-0">
-          <div>
-            <h3 class="text-base sm:text-lg font-bold text-primary flex items-center gap-2">
-              <i class="ph-fill ph-archive text-accentDark"></i> Arkib Laporan &amp; Cetakan PDF
-            </h3>
-            <p class="text-xs text-slate-500 mt-0.5">Klik butang PDF untuk memuat turun laporan rasmi dalam format A4.</p>
+        <div class="card-header-corporate -mx-6 -mt-6 px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-3 shrink-0">
+          <div class="flex items-start justify-between gap-3 w-full lg:w-auto">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-primary flex items-center gap-2">
+                <i class="ph-fill ph-archive text-accentDark"></i> Arkib Laporan &amp; Cetakan PDF
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Klik butang PDF untuk memuat turun laporan rasmi dalam format A4.</p>
+            </div>
+            <button type="button" onclick="closeLaporanArchiveModal()" class="lg:hidden p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-white/10 shrink-0">
+              <i class="ph ph-x text-lg"></i>
+            </button>
           </div>
           <div class="flex items-center gap-2">
             <span id="laporanModalCountBadge" class="text-xs font-semibold bg-primary/10 text-primary px-2.5 py-1 rounded-full whitespace-nowrap">0 Laporan</span>
-            <button type="button" onclick="closeLaporanArchiveModal()" class="p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-white/10">
+            <button type="button" onclick="closeLaporanArchiveModal()" class="hidden lg:inline-flex p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-white/10">
               <i class="ph ph-x text-lg"></i>
             </button>
           </div>
@@ -2212,7 +2173,7 @@
     <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-primary text-white shadow-[0_-4px_20px_rgba(11,37,69,0.2)]">
       <!-- Jalur Emas Rasmi KPM di bahagian atas bar navigasi bawah -->
       <div class="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary"></div>
-      <div class="grid grid-cols-4 gap-1 max-w-md mx-auto px-2 py-1.5">
+      <div id="mobileBottomNavGrid" class="grid grid-cols-4 gap-1 max-w-md mx-auto px-2 py-1.5">
         <button type="button" onclick="switchMainGroup('utama')" id="mnav-utama" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-accent bg-white/10 font-bold transition-all">
           <i class="ph-fill ph-house text-xl"></i>
           <span class="text-[10px] mt-0.5">Utama</span>
@@ -2225,9 +2186,9 @@
           <i class="ph-fill ph-trophy text-xl"></i>
           <span class="text-[10px] mt-0.5">PAJSK</span>
         </button>
-        <button type="button" onclick="switchMainGroup('admin')" id="mnav-admin" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-blue-200 hover:text-white font-medium transition-all">
-          <i class="ph-fill ph-shield-check text-xl"></i>
-          <span class="text-[10px] mt-0.5">Admin</span>
+        <button type="button" onclick="switchMainGroup('fail-unit')" id="mnav-fail-unit" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-blue-200 hover:text-white font-medium transition-all">
+          <i class="ph-fill ph-folder-open text-xl"></i>
+          <span class="text-[10px] mt-0.5">Fail Unit</span>
         </button>
       </div>
     </nav>
@@ -2246,19 +2207,28 @@
   <script src="script4.js"></script>
   <script src="script5.js"></script>
 
-    // Pendaftaran Service Worker untuk sokongan PWA & Auto-Refresh versi baharu
+  <!-- Pendaftaran Service Worker PWA & Auto-Refresh apabila kod di GitHub berubah -->
+  <script>
     if ('serviceWorker' in navigator) {
-      let isRefreshing = false;
-      navigator.serviceWorker.addEventListener('controllerchange', function() {
-        if (isRefreshing) return;
-        isRefreshing = true;
-        window.location.reload();
+      let refreshing = false;
+
+      // Refresh halaman secara automatik apabila Service Worker baharu mengambil alih
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
       });
 
-      window.addEventListener('load', function() {
-        navigator.serviceWorker.register('sw.js').catch(function(err) {
-          console.warn('Pendaftaran Service Worker gagal:', err);
-        });
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+          .then((reg) => {
+            console.log('PWA Service Worker berjaya didaftarkan:', reg.scope);
+            // Semak kemaskini baharu serta-merta & setiap 60 saat
+            reg.update();
+            setInterval(() => reg.update(), 60000);
+          })
+          .catch((err) => console.warn('Pendaftaran Service Worker gagal:', err));
       });
     }
   </script>

@@ -8,7 +8,7 @@
 // TUKAR URL INI kepada URL Cloudflare Worker anda!
 // Pastikan bermula dengan 'https://' dan berakhir dengan '/' (tanpa tanda '?')
 const CF_API_CONFIG = {
-  baseUrl: 'https://skbukoku-api.wanfaizsp16.workers.dev/'
+  baseUrl: 'https://skpbkkoku-api.wanfaizsp16.workers.dev/'
 };
 
 function generateUuid() {

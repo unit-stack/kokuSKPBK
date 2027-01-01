@@ -9,6 +9,162 @@
 // Pastikan bermula dengan 'https://' dan berakhir dengan '/' (tanpa tanda '?')
 const CF_API_CONFIG = {
   baseUrl: 'https://skbukoku-api.wanfaizsp16.workers.dev/'
+};/**
+ * =========================================================================
+ * BACKEND CLOUDFLARE WORKER + D1 DATABASE (SQL)
+ * Binding D1 yang diperlukan pada Cloudflare Worker: DB
+ *
+ * SQL untuk cipta jadual di D1 Console:
+ * CREATE TABLE IF NOT EXISTS records (
+ *   collection TEXT NOT NULL,
+ *   id TEXT NOT NULL,
+ *   data TEXT NOT NULL,
+ *   updated_at TEXT NOT NULL,
+ *   PRIMARY KEY (collection, id)
+ * );
+ * =========================================================================
+ */
+
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type'
+};
+
+function jsonResponse(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json', ...CORS_HEADERS }
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
+    const url = new URL(request.url);
+    const parts = url.pathname.split('/').filter(Boolean); // ['api', collection, id?]
+
+    if (parts[0] !== 'api' || !parts[1]) {
+      return jsonResponse({ status: 'ok', message: 'Cloudflare D1 Kokurikulum API aktif.' });
+    }
+
+    // --- SYNC VERSION: GET /api/sync-version ---
+    if (request.method === 'GET' && parts[1] === 'sync-version') {
+      try {
+        const row = await env.DB.prepare(
+          'SELECT MAX(updated_at) AS last_updated, COUNT(*) AS total FROM records'
+        ).first();
+        return jsonResponse({
+          status: 'success',
+          version: `${row?.last_updated || ''}_${row?.total || 0}`
+        });
+      } catch (err) {
+        return jsonResponse({ status: 'error', message: err.message }, 500);
+      }
+    }
+
+    const collection = decodeURIComponent(parts[1]);
+    const docId = parts[2] ? decodeURIComponent(parts[2]) : null;
+    const now = new Date().toISOString();
+
+    try {
+      // --- BULK INSERT: POST /api/:collection/bulk ---
+      if (request.method === 'POST' && docId === 'bulk') {
+        const items = await request.json();
+        if (!Array.isArray(items) || items.length === 0) {
+          return jsonResponse({ status: 'error', message: 'Array kosong.' }, 400);
+        }
+        const stmt = env.DB.prepare(
+          'INSERT OR REPLACE INTO records (collection, id, data, updated_at) VALUES (?, ?, ?, ?)'
+        );
+        const batch = items.map(item => {
+          const id = item.firebase_id || crypto.randomUUID().replace(/-/g, '');
+          return stmt.bind(collection, id, JSON.stringify({ ...item, firebase_id: id }), now);
+        });
+        await env.DB.batch(batch);
+        return jsonResponse({ status: 'success', count: items.length });
+      }
+
+      // --- GET ALL: GET /api/:collection ---
+      if (request.method === 'GET' && !docId) {
+        const { results } = await env.DB.prepare(
+          'SELECT id, data FROM records WHERE collection = ?'
+        ).bind(collection).all();
+        const list = (results || []).map(row => ({
+          ...JSON.parse(row.data),
+          firebase_id: row.id
+        }));
+        return jsonResponse({ status: 'success', data: list });
+      }
+
+      // --- GET ONE: GET /api/:collection/:id ---
+      if (request.method === 'GET' && docId) {
+        const row = await env.DB.prepare(
+          'SELECT id, data FROM records WHERE collection = ? AND id = ?'
+        ).bind(collection, docId).first();
+        if (!row) return jsonResponse({ status: 'success', data: null });
+        return jsonResponse({ status: 'success', data: { ...JSON.parse(row.data), firebase_id: row.id } });
+      }
+
+      // --- CREATE: POST /api/:collection ---
+      if (request.method === 'POST' && !docId) {
+        const body = await request.json();
+        const id = body.firebase_id || crypto.randomUUID().replace(/-/g, '');
+        const record = { ...body, firebase_id: id };
+        await env.DB.prepare(
+          'INSERT OR REPLACE INTO records (collection, id, data, updated_at) VALUES (?, ?, ?, ?)'
+        ).bind(collection, id, JSON.stringify(record), now).run();
+        return jsonResponse({ status: 'success', id, data: record }, 201);
+      }
+
+      // --- REPLACE / UPSERT: PUT /api/:collection/:id ---
+      if (request.method === 'PUT' && docId) {
+        const body = await request.json();
+        const record = { ...body, firebase_id: docId };
+        await env.DB.prepare(
+          'INSERT OR REPLACE INTO records (collection, id, data, updated_at) VALUES (?, ?, ?, ?)'
+        ).bind(collection, docId, JSON.stringify(record), now).run();
+        return jsonResponse({ status: 'success', id: docId, data: record });
+      }
+
+      // --- PARTIAL UPDATE: PATCH /api/:collection/:id ---
+      if (request.method === 'PATCH' && docId) {
+        const body = await request.json();
+        const existingRow = await env.DB.prepare(
+          'SELECT data FROM records WHERE collection = ? AND id = ?'
+        ).bind(collection, docId).first();
+        const existingData = existingRow ? JSON.parse(existingRow.data) : {};
+        const merged = { ...existingData, ...body, firebase_id: docId };
+        await env.DB.prepare(
+          'INSERT OR REPLACE INTO records (collection, id, data, updated_at) VALUES (?, ?, ?, ?)'
+        ).bind(collection, docId, JSON.stringify(merged), now).run();
+        return jsonResponse({ status: 'success', id: docId, data: merged });
+      }
+
+      // --- DELETE ONE: DELETE /api/:collection/:id ---
+      if (request.method === 'DELETE' && docId) {
+        await env.DB.prepare(
+          'DELETE FROM records WHERE collection = ? AND id = ?'
+        ).bind(collection, docId).run();
+        return jsonResponse({ status: 'success' });
+      }
+
+      // --- DELETE ALL: DELETE /api/:collection ---
+      if (request.method === 'DELETE' && !docId) {
+        await env.DB.prepare(
+          'DELETE FROM records WHERE collection = ?'
+        ).bind(collection).run();
+        return jsonResponse({ status: 'success' });
+      }
+
+      return jsonResponse({ status: 'error', message: 'Method tidak disokong.' }, 405);
+    } catch (err) {
+      return jsonResponse({ status: 'error', message: err.message }, 500);
+    }
+  }
 };
 
 function generateUuid() {
@@ -508,3 +664,44 @@ Object.defineProperty(window.google.script, 'run', {
     return createScriptRunner();
   }
 });
+
+// ==================== AUTO-SYNC ANTARA PERANTI (TANPA REFRESH) ====================
+(function initAutoSync() {
+  let lastVersion = null;
+  let isChecking = false;
+
+  async function checkRemoteChanges() {
+    if (isChecking || document.hidden) return;
+    isChecking = true;
+    try {
+      const cleanBase = CF_API_CONFIG.baseUrl.trim().replace(/\?+$/, '');
+      const base = cleanBase.endsWith('/') ? cleanBase : cleanBase + '/';
+      const res = await fetch(`${base}api/sync-version`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const json = await res.json();
+      const newVersion = json && json.version ? String(json.version) : '';
+
+      if (lastVersion === null) {
+        lastVersion = newVersion;
+      } else if (newVersion && newVersion !== lastVersion) {
+        lastVersion = newVersion;
+        // Muat semula semua data di latar belakang tanpa refresh halaman
+        if (typeof loadAllInitialData === 'function') loadAllInitialData();
+        if (typeof loadAppSettings === 'function') loadAppSettings();
+        if (typeof showToast === 'function') {
+          showToast('Data baharu diterima daripada peranti lain.');
+        }
+      }
+    } catch (e) {
+      // Abaikan ralat rangkaian sementara
+    } finally {
+      isChecking = false;
+    }
+  }
+
+  // Semak setiap 5 saat & segera apabila pengguna kembali ke tab aplikasi
+  setInterval(checkRemoteChanges, 5000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) checkRemoteChanges();
+  });
+})();

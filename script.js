@@ -1,4 +1,4 @@
-// ==================== STATE GLOBAL (script)====================
+  // ==================== STATE GLOBAL (script)====================
   let globalUnitList = [];
   let globalMuridList = [];
   let globalGuruList = [];
@@ -432,20 +432,20 @@
     }
 
     const titleMap = {
-      utama: '<i class="ph-fill ph-house text-accent lg:text-primary"></i> <span>Halaman Utama</span>',
-      kehadiran: '<i class="ph-fill ph-check-square-offset text-accent lg:text-primary"></i> <span>Kehadiran Mingguan</span>',
-      laporan: '<i class="ph-fill ph-file-pdf text-accent lg:text-primary"></i> <span>Laporan &amp; Jana PDF</span>',
-      'statistik-perjumpaan': '<i class="ph-fill ph-chart-bar text-accent lg:text-primary"></i> <span>Perjumpaan &rsaquo; Statistik</span>',
-      pencapaian: '<i class="ph-fill ph-trophy text-accent lg:text-primary"></i> <span>Pelibatan &amp; Pencapaian</span>',
-      'rekod-pajsk': '<i class="ph-fill ph-ranking text-accent lg:text-primary"></i> <span>Rekod PAJSK (Ranking Murid)</span>',
-      'statistik-pajsk': '<i class="ph-fill ph-chart-bar text-accent lg:text-primary"></i> <span>Pelibatan &amp; Pencapaian &rsaquo; Statistik</span>',
-      'carta-organisasi': '<i class="ph-fill ph-tree-structure text-accent lg:text-primary"></i> <span>Fail Unit &rsaquo; Carta Organisasi</span>',
-      'pelaporan-unit': '<i class="ph-fill ph-user-list text-accent lg:text-primary"></i> <span>Fail Unit &rsaquo; Pelaporan (Profil Murid)</span>',
-      unit: '<i class="ph-fill ph-folders text-accent lg:text-primary"></i> <span>Admin &rsaquo; Pengurusan Unit</span>',
-      murid: '<i class="ph-fill ph-student text-accent lg:text-primary"></i> <span>Admin &rsaquo; Data Murid</span>',
-      guru: '<i class="ph-fill ph-chalkboard-teacher text-accent lg:text-primary"></i> <span>Admin &rsaquo; Data Guru</span>',
-      statistik: '<i class="ph-fill ph-chart-bar text-accent lg:text-primary"></i> <span>Admin &rsaquo; Statistik</span>',
-      tetapan: '<i class="ph-fill ph-gear text-accent lg:text-primary"></i> <span>Admin &rsaquo; Tetapan</span>'
+      utama: '<i class="ph-fill ph-house text-accent"></i> <span>Halaman Utama</span>',
+      kehadiran: '<i class="ph-fill ph-check-square-offset text-accent"></i> <span>Kehadiran Mingguan</span>',
+      laporan: '<i class="ph-fill ph-file-pdf text-accent"></i> <span>Laporan &amp; Jana PDF</span>',
+      'statistik-perjumpaan': '<i class="ph-fill ph-chart-bar text-accent"></i> <span>Perjumpaan &rsaquo; Statistik</span>',
+      pencapaian: '<i class="ph-fill ph-trophy text-accent"></i> <span>Pelibatan &amp; Pencapaian</span>',
+      'rekod-pajsk': '<i class="ph-fill ph-ranking text-accent"></i> <span>Rekod PAJSK (Ranking Murid)</span>',
+      'statistik-pajsk': '<i class="ph-fill ph-chart-bar text-accent"></i> <span>Pelibatan &amp; Pencapaian &rsaquo; Statistik</span>',
+      'carta-organisasi': '<i class="ph-fill ph-tree-structure text-accent"></i> <span>Fail Unit &rsaquo; Carta Organisasi</span>',
+      'pelaporan-unit': '<i class="ph-fill ph-user-list text-accent"></i> <span>Fail Unit &rsaquo; Pelaporan (Profil Murid)</span>',
+      unit: '<i class="ph-fill ph-folders text-accent"></i> <span>Admin &rsaquo; Pengurusan Unit</span>',
+      murid: '<i class="ph-fill ph-student text-accent"></i> <span>Admin &rsaquo; Data Murid</span>',
+      guru: '<i class="ph-fill ph-chalkboard-teacher text-accent"></i> <span>Admin &rsaquo; Data Guru</span>',
+      statistik: '<i class="ph-fill ph-chart-bar text-accent"></i> <span>Admin &rsaquo; Statistik</span>',
+      tetapan: '<i class="ph-fill ph-gear text-accent"></i> <span>Admin &rsaquo; Tetapan</span>'
     };
     const topTitle = document.getElementById('topNavTitle');
     if (topTitle) topTitle.innerHTML = titleMap[viewName] || 'Portal Kokurikulum';
@@ -500,12 +500,17 @@
       closeAdminLoginModal();
       document.getElementById('login_admin_id').value = '';
       document.getElementById('login_admin_pass').value = '';
-      const lockIcon = document.getElementById('adminLockIcon');
       const logoutBtn = document.getElementById('btnAdminLogout');
-      if (lockIcon) lockIcon.className = 'ph-fill ph-lock-open ml-auto text-sm text-emerald-300';
+      const topLoginBtn = document.getElementById('btnTopAdminLogin');
+      const topLogoutBtn = document.getElementById('btnTopAdminLogout');
       if (logoutBtn) {
         logoutBtn.classList.remove('hidden');
         logoutBtn.classList.add('flex');
+      }
+      if (topLoginBtn) topLoginBtn.classList.add('hidden');
+      if (topLogoutBtn) {
+        topLogoutBtn.classList.remove('hidden');
+        topLogoutBtn.classList.add('inline-flex');
       }
       showToast('Berjaya log masuk sebagai Pentadbir.');
       switchMainGroup('admin');
@@ -517,12 +522,17 @@
 
   function logoutAdmin() {
     isAdminLoggedIn = false;
-    const lockIcon = document.getElementById('adminLockIcon');
     const logoutBtn = document.getElementById('btnAdminLogout');
-    if (lockIcon) lockIcon.className = 'ph ph-lock-simple ml-auto text-sm text-blue-300';
+    const topLoginBtn = document.getElementById('btnTopAdminLogin');
+    const topLogoutBtn = document.getElementById('btnTopAdminLogout');
     if (logoutBtn) {
       logoutBtn.classList.add('hidden');
       logoutBtn.classList.remove('flex');
+    }
+    if (topLoginBtn) topLoginBtn.classList.remove('hidden');
+    if (topLogoutBtn) {
+      topLogoutBtn.classList.add('hidden');
+      topLogoutBtn.classList.remove('inline-flex');
     }
     showToast('Anda telah log keluar daripada mod Admin.');
     switchMainGroup('utama');
@@ -904,22 +914,48 @@
   }
 
   // ==================== MODUL: UNIT KOKURIKULUM ====================
+  function syncUnitsFromCsvData() {
+    const unitMap = new Map();
+
+    const addEntry = (kategori, nama) => {
+      const cleanName = String(nama || '').trim();
+      if (!cleanName) return;
+      const key = `${kategori}||${cleanName.toLowerCase()}`;
+      if (!unitMap.has(key)) {
+        unitMap.set(key, {
+          kategori: kategori,
+          nama_unit: cleanName,
+          firebase_id: ''
+        });
+      }
+    };
+
+    // Jana senarai unit secara automatik daripada data murid & guru (CSV)
+    globalMuridList.forEach(m => {
+      addEntry('Unit Beruniform', m.unit_beruniform);
+      addEntry('Kelab & Persatuan', m.kelab_persatuan);
+      addEntry('Sukan & Permainan', m.sukan_permainan);
+    });
+
+    globalGuruList.forEach(g => {
+      addEntry('Unit Beruniform', g.unit_beruniform);
+      addEntry('Kelab & Persatuan', g.kelab_persatuan);
+      addEntry('Sukan & Permainan', g.sukan_permainan);
+    });
+
+    globalUnitList = Array.from(unitMap.values()).sort((a, b) =>
+      (a.kategori || '').localeCompare((b.kategori || ''), 'ms', { sensitivity: 'base' }) ||
+      (a.nama_unit || '').localeCompare((b.nama_unit || ''), 'ms', { sensitivity: 'base' })
+    );
+
+    const welcomeEl = document.getElementById('statWelcomeUnits');
+    if (welcomeEl) welcomeEl.textContent = globalUnitList.length;
+    populateUnitDropdowns();
+    renderUnitTable();
+  }
+
   function loadUnitData() {
-    google.script.run
-      .withSuccessHandler(function(res) {
-        if (res && res.status === 'success') {
-          globalUnitList = res.data || [];
-          const welcomeEl = document.getElementById('statWelcomeUnits');
-          if (welcomeEl) welcomeEl.textContent = globalUnitList.length;
-          populateUnitDropdowns();
-          renderUnitTable();
-        }
-      })
-      .withFailureHandler(function(err) {
-        const tbody = document.getElementById('tableUnitBody');
-        if (tbody) tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-red-500">Ralat memuatkan unit: ${escapeHtml(err.message)}</td></tr>`;
-      })
-      .getUnitKokuList();
+    syncUnitsFromCsvData();
   }
 
   function populateUnitDropdowns() {
@@ -979,7 +1015,7 @@
     document.getElementById('unitCountBadge').textContent = globalUnitList.length + ' Unit';
 
     if (globalUnitList.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="4" class="py-8 text-center text-slate-400">Tiada unit berdaftar lagi.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="4" class="py-8 text-center text-slate-400">Tiada unit ditemui. Sila muat naik fail CSV murid atau guru.</td></tr>';
       renderPaginationControls('paginationUnit', 0, 1, 'goToUnitPage');
       return;
     }
@@ -995,20 +1031,29 @@
     const startIndex = (paginationState.unit - 1) * ROWS_PER_PAGE;
     const pageItems = sorted.slice(startIndex, startIndex + ROWS_PER_PAGE);
 
+    const fieldMap = {
+      'Unit Beruniform': 'unit_beruniform',
+      'Kelab & Persatuan': 'kelab_persatuan',
+      'Sukan & Permainan': 'sukan_permainan'
+    };
+
     tbody.innerHTML = pageItems.map((u, idx) => {
       let badgeColor = 'bg-indigo-50 text-indigo-700';
       if (u.kategori === 'Kelab & Persatuan') badgeColor = 'bg-emerald-50 text-emerald-700';
       if (u.kategori === 'Sukan & Permainan') badgeColor = 'bg-amber-50 text-amber-700';
-      const safeName = escapeHtml(u.nama_unit).replace(/'/g, "\\'");
+
+      const fieldKey = fieldMap[u.kategori];
+      const memberCount = fieldKey
+        ? globalMuridList.filter(m => isSameText(m[fieldKey], u.nama_unit)).length
+        : 0;
+
       return `
-        <tr class="hover:bg-slate-50/80 transition-colors">
-          <td class="py-3 px-3 text-slate-500">${startIndex + idx + 1}</td>
-          <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badgeColor}">${escapeHtml(u.kategori)}</span></td>
-          <td class="py-3 px-3 font-semibold text-primary">${escapeHtml(u.nama_unit)}</td>
-          <td class="py-3 px-3 text-right">
-            <button type="button" onclick="confirmDeleteUnit('${u.firebase_id}', '${safeName}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors">
-              <i class="ph ph-trash"></i> Padam
-            </button>
+        <tr class="hover:bg-slate-50/80 transition-colors text-center">
+          <td class="py-3 px-3 text-slate-500 text-center">${startIndex + idx + 1}</td>
+          <td class="py-3 px-3 text-center"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badgeColor}">${escapeHtml(u.kategori)}</span></td>
+          <td class="py-3 px-3 font-semibold text-primary text-center">${escapeHtml(u.nama_unit)}</td>
+          <td class="py-3 px-3 text-center">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 text-primary text-xs font-bold">${memberCount} Murid</span>
           </td>
         </tr>
       `;

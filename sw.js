@@ -1,4 +1,4 @@
-const CACHE_NAME = 'PENGURUSAN-KOKU-pwa-v3';
+const CACHE_NAME = 'koku-pro-pwa-v29';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -38,7 +38,7 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Strategi Network-First untuk API Firestore, Cache-First untuk fail statik
+// Strategi Network-First untuk semua fail web supaya kemaskini GitHub terus dikesan
 self.addEventListener('fetch', (event) => {
   const reqUrl = event.request.url;
 
@@ -48,11 +48,18 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request).then((cachedRes) => {
-      if (cachedRes) return cachedRes;
-      return fetch(event.request).then((networkRes) => {
+    fetch(event.request)
+      .then((networkRes) => {
+        // Kemaskini cache dengan fail terbaru dari GitHub jika berjaya
+        if (networkRes && networkRes.status === 200 && networkRes.type === 'basic') {
+          const responseClone = networkRes.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+        }
         return networkRes;
-      });
-    })
+      })
+      .catch(() => {
+        // Guna cache hanya jika pengguna tiada sambungan internet (offline)
+        return caches.match(event.request);
+      })
   );
 });

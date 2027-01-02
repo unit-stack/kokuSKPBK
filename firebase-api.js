@@ -410,7 +410,7 @@ const FirestoreAPI = {
       masa_perjumpaan: '2:00 - 4:00 Petang',
       logo_base64: '',
       bg_base64: '',
-      theme_color: '#0b2545',
+      theme_color: '#360b45',
       admin_id: 'admin',
       admin_pass: 'admin123'
     };

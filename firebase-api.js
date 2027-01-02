@@ -8,7 +8,7 @@
 // TUKAR URL INI kepada URL Cloudflare Worker anda!
 // Pastikan bermula dengan 'https://' dan berakhir dengan '/' (tanpa tanda '?')
 const CF_API_CONFIG = {
-  baseUrl: 'https://skbukoku-api.wanfaizsp16.workers.dev/'
+  baseUrl: 'https://skpbkkoku-api.wanfaizsp16.workers.dev/'
 };
 
 function generateUuid() {
@@ -410,7 +410,7 @@ const FirestoreAPI = {
       masa_perjumpaan: '2:00 - 4:00 Petang',
       logo_base64: '',
       bg_base64: '',
-      theme_color: '#360b45',
+      theme_color: '#0b2545',
       admin_id: 'admin',
       admin_pass: 'admin123'
     };

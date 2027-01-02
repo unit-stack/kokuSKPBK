@@ -1,5 +1,4 @@
-
-  // ==================== MODUL PELIBATAN & PENCAPAIAN PAJSK KPM (script3)====================
+// ==================== MODUL PELIBATAN & PENCAPAIAN PAJSK KPM (script3)====================
   let currentPajskTahunTab = 'Tahun 4';
   const selectedPajskMuridIds = new Set();
 
@@ -18,7 +17,7 @@
     currentPajskTahunTab = tahun;
     const titleEl = document.getElementById('pajskMuridModalTitle');
     if (titleEl) {
-      titleEl.innerHTML = `<i class="ph-fill ph-users-three text-accentDark"></i> Senarai Murid ${escapeHtml(tahun)}`;
+      titleEl.innerHTML = `<i class="ph-fill ph-users-three text-accent"></i> Senarai Murid ${escapeHtml(tahun)}`;
     }
     const searchEl = document.getElementById('pajsk_murid_search');
     if (searchEl) searchEl.value = '';
@@ -130,10 +129,12 @@
 
     const searchInput = document.getElementById('pajsk_murid_search');
     const keyword = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    const targetTahun = String(currentPajskTahunTab || '').trim().toLowerCase();
 
     const matched = globalMuridList
       .filter(m => {
-        if (m.tahun !== currentPajskTahunTab) return false;
+        const mTahun = String(m.tahun || '').trim().toLowerCase();
+        if (mTahun !== targetTahun && !mTahun.includes(targetTahun.replace('tahun ', ''))) return false;
         if (keyword) {
           const hay = `${m.nama || ''} ${m.kelas || ''}`.toLowerCase();
           if (!hay.includes(keyword)) return false;

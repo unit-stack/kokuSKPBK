@@ -1,5 +1,4 @@
-
-  // ==================== MODUL: FAIL UNIT - CARTA ORGANISASI (script4)====================
+// ==================== MODUL: FAIL UNIT - CARTA ORGANISASI (script4)====================
   let globalCartaList = [];
   let cartaMembersCache = {
     all: [],
@@ -461,7 +460,7 @@
 
         <!-- Baris 1: Pengerusi -->
         <div style="display:flex;justify-content:center;">
-          <div style="width:46%;">${box('Pengerusi', data.pengerusi, '#0b2545')}</div>
+          <div style="width:46%;">${box('Pengerusi', data.pengerusi, '#360b45')}</div>
         </div>
         <div style="display:flex;justify-content:center;"><div style="width:2px;height:18px;background:#94a3b8;"></div></div>
 
@@ -485,7 +484,7 @@
 
         <!-- Garis Pemisah AJK -->
         <div style="text-align:center;margin:14px 0 10px 0;">
-          <span style="display:inline-block;background:#c59b27;color:#0b2545;font-size:11px;font-weight:800;padding:4px 18px;border-radius:9999px;text-transform:uppercase;letter-spacing:0.6px;">Ahli Jawatankuasa (AJK)</span>
+          <span style="display:inline-block;background:#c59b27;color:#360b45;font-size:11px;font-weight:800;padding:4px 18px;border-radius:9999px;text-transform:uppercase;letter-spacing:0.6px;">Ahli Jawatankuasa (AJK)</span>
         </div>
 
         <!-- Baris 5: AJK Tahun 4, 5, 6 -->

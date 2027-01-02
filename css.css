@@ -96,10 +96,10 @@
     overflow: hidden;
   }
 
-  /* Header semua paparan modal: warna biru korporat (#0b2545) & border bawah kuning/emas (#c59b27) */
+  /* Header semua paparan modal: warna biru korporat (#360b45) & border bawah kuning/emas (#c59b27) */
   [id$="Modal"] .card-header-corporate,
   [id$="Modal"] > div > div.border-b:first-child {
-    background-color: #0b2545 !important;
+    background-color: #360b45 !important;
     color: #ffffff !important;
     border-bottom: 2px solid #c59b27 !important;
   }
@@ -184,9 +184,9 @@
     text-align: center !important;
   }
 
-  /* Header kotak kad dengan warna seperti submenu (biru korporat #0b2545) */
+  /* Header kotak kad dengan warna seperti submenu (biru korporat #360b45) */
   .view-section .card-shadow > div.border-b:first-child {
-    background-color: #0b2545;
+    background-color: #360b45;
     color: #ffffff;
     margin: -1.5rem -1.5rem 1rem -1.5rem;
     padding: 1rem 1.5rem;
@@ -213,9 +213,9 @@
     border: 1px solid rgba(197, 155, 39, 0.5);
   }
 
-  /* Gaya header biru korporat (#0b2545) & garis emas untuk Modal & Kad khas */
+  /* Gaya header biru korporat (#360b45) & garis emas untuk Modal & Kad khas */
   .card-header-corporate {
-    background-color: #0b2545 !important;
+    background-color: #360b45 !important;
     color: #ffffff !important;
     border-bottom: 2px solid #c59b27 !important;
   }
@@ -310,7 +310,7 @@
   select[id^="filter"] {
     background-color: #fef9c3 !important;
     border: 1.5px solid #eab308 !important;
-    color: #0b2545 !important;
+    color: #360b45 !important;
     font-weight: 600 !important;
     transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   }
@@ -334,7 +334,7 @@
   button.bg-amber-400,
   button.bg-amber-500,
   a.bg-accent {
-    border: 2px solid #0b2545 !important;
+    border: 2px solid #360b45 !important;
   }
 
   /* Pastikan semua medan tarikh ada ruang/gap kemas dengan kotak luar */

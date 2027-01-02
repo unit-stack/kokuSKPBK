@@ -1,4 +1,4 @@
-  // ==================== STATE GLOBAL (script)====================
+// ==================== STATE GLOBAL (script)====================
   let globalUnitList = [];
   let globalMuridList = [];
   let globalGuruList = [];
@@ -472,6 +472,26 @@
   }
 
   // ==================== LOG MASUK & TETAPAN ADMIN ====================
+  function handleTopAdminButtonClick() {
+    if (isAdminLoggedIn) {
+      switchMainGroup('admin');
+    } else {
+      openAdminLoginModal();
+    }
+  }
+
+  function updateTopAdminButtonUI() {
+    const labelDesktop = document.getElementById('btnTopAdminLoginLabel');
+    const labelMobile = document.getElementById('btnTopAdminLoginLabelMobile');
+    if (isAdminLoggedIn) {
+      if (labelDesktop) labelDesktop.textContent = 'Admin';
+      if (labelMobile) labelMobile.textContent = 'Admin';
+    } else {
+      if (labelDesktop) labelDesktop.textContent = 'Log Masuk Admin';
+      if (labelMobile) labelMobile.textContent = 'Admin';
+    }
+  }
+
   function openAdminLoginModal() {
     const modal = document.getElementById('adminLoginModal');
     const errMsg = document.getElementById('loginErrorMsg');
@@ -501,17 +521,11 @@
       document.getElementById('login_admin_id').value = '';
       document.getElementById('login_admin_pass').value = '';
       const logoutBtn = document.getElementById('btnAdminLogout');
-      const topLoginBtn = document.getElementById('btnTopAdminLogin');
-      const topLogoutBtn = document.getElementById('btnTopAdminLogout');
       if (logoutBtn) {
         logoutBtn.classList.remove('hidden');
         logoutBtn.classList.add('flex');
       }
-      if (topLoginBtn) topLoginBtn.classList.add('hidden');
-      if (topLogoutBtn) {
-        topLogoutBtn.classList.remove('hidden');
-        topLogoutBtn.classList.add('inline-flex');
-      }
+      updateTopAdminButtonUI();
       showToast('Berjaya log masuk sebagai Pentadbir.');
       switchMainGroup('admin');
     } else {
@@ -523,17 +537,11 @@
   function logoutAdmin() {
     isAdminLoggedIn = false;
     const logoutBtn = document.getElementById('btnAdminLogout');
-    const topLoginBtn = document.getElementById('btnTopAdminLogin');
-    const topLogoutBtn = document.getElementById('btnTopAdminLogout');
     if (logoutBtn) {
       logoutBtn.classList.add('hidden');
       logoutBtn.classList.remove('flex');
     }
-    if (topLoginBtn) topLoginBtn.classList.remove('hidden');
-    if (topLogoutBtn) {
-      topLogoutBtn.classList.add('hidden');
-      topLogoutBtn.classList.remove('inline-flex');
-    }
+    updateTopAdminButtonUI();
     showToast('Anda telah log keluar daripada mod Admin.');
     switchMainGroup('utama');
   }

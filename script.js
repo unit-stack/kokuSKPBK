@@ -639,7 +639,7 @@
   let currentManifestObjectUrl = null;
   function updatePwaManifest(schoolName, logoBase64) {
     try {
-      const defaultSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b2545"/><path d="M256 120L80 208l176 88 144-72v96h32v-112L256 120z" fill="#c59b27"/><path d="M144 256v80c0 24 50 56 112 56s112-32 112-56v-80l-112 56-112-56z" fill="#ffffff"/></svg>`;
+      const defaultSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#360b45"/><path d="M256 120L80 208l176 88 144-72v96h32v-112L256 120z" fill="#c59b27"/><path d="M144 256v80c0 24 50 56 112 56s112-32 112-56v-80l-112 56-112-56z" fill="#ffffff"/></svg>`;
       const fallbackIcon = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(defaultSvg);
       const iconUrl = logoBase64 || fallbackIcon;
       const iconType = logoBase64
@@ -654,7 +654,7 @@
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#f4f7fb',
-        theme_color: '#0b2545',
+        theme_color: '#360b45',
         icons: [
           {
             src: iconUrl,

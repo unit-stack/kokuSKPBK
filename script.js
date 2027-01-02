@@ -18,7 +18,7 @@
     masa_perjumpaan: '2:00 - 4:00 Petang',
     logo_base64: '',
     bg_base64: '',
-    theme_color: '#360b45',
+    theme_color: '#0b2545',
     admin_id: 'admin',
     admin_pass: 'admin123'
   };
@@ -562,7 +562,7 @@
     const nama = appSettings.nama_sekolah || 'Sistem Kokurikulum Sekolah';
     const defaultMasa = appSettings.masa_perjumpaan || '2:00 - 4:00 Petang';
     // Kemaskini warna tema (header, side menu, kotak selamat datang & butang)
-    const themeColor = appSettings.theme_color || '#360b45';
+    const themeColor = appSettings.theme_color || '#0b2545';
     document.documentElement.style.setProperty('--theme-bg', themeColor);
     const setThemeColor = document.getElementById('set_theme_color');
     const setThemeColorText = document.getElementById('set_theme_color_text');
@@ -640,7 +640,7 @@
   let currentManifestObjectUrl = null;
   function updatePwaManifest(schoolName, logoBase64) {
     try {
-      const defaultSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#360b45"/><path d="M256 120L80 208l176 88 144-72v96h32v-112L256 120z" fill="#c59b27"/><path d="M144 256v80c0 24 50 56 112 56s112-32 112-56v-80l-112 56-112-56z" fill="#ffffff"/></svg>`;
+      const defaultSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b2545"/><path d="M256 120L80 208l176 88 144-72v96h32v-112L256 120z" fill="#c59b27"/><path d="M144 256v80c0 24 50 56 112 56s112-32 112-56v-80l-112 56-112-56z" fill="#ffffff"/></svg>`;
       const fallbackIcon = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(defaultSvg);
       const iconUrl = logoBase64 || fallbackIcon;
       const iconType = logoBase64
@@ -655,7 +655,7 @@
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#f4f7fb',
-        theme_color: '#360b45',
+        theme_color: '#0b2545',
         icons: [
           {
             src: iconUrl,
@@ -710,9 +710,9 @@
   }
 
   function resetThemeColor() {
-    previewThemeColor('#360b45');
+    previewThemeColor('#0b2545');
     const picker = document.getElementById('set_theme_color');
-    if (picker) picker.value = '#360b45';
+    if (picker) picker.value = '#0b2545';
   }
 
   function submitFormTetapan(e) {
@@ -722,7 +722,7 @@
       masa_perjumpaan: document.getElementById('set_masa_perjumpaan').value.trim() || '2:00 - 4:00 Petang',
       logo_base64: appSettings.logo_base64 || '',
       bg_base64: appSettings.bg_base64 || '',
-      theme_color: (document.getElementById('set_theme_color') || {}).value || '#360b45',
+      theme_color: (document.getElementById('set_theme_color') || {}).value || '#0b2545',
       admin_id: document.getElementById('set_admin_id').value.trim(),
       admin_pass: document.getElementById('set_admin_pass').value.trim()
     };

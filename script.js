@@ -18,6 +18,7 @@
     masa_perjumpaan: '2:00 - 4:00 Petang',
     logo_base64: '',
     bg_base64: '',
+    theme_color: '#360b45',
     admin_id: 'admin',
     admin_pass: 'admin123'
   };
@@ -560,13 +561,13 @@
   function applyAppSettingsToUI() {
     const nama = appSettings.nama_sekolah || 'Sistem Kokurikulum Sekolah';
     const defaultMasa = appSettings.masa_perjumpaan || '2:00 - 4:00 Petang';
-    const hName = document.getElementById('headerSchoolName');
-    const mhName = document.getElementById('mobileHeaderSchoolName');
-    const fName = document.getElementById('footerSchoolName');
-    if (hName) hName.textContent = nama;
-    if (mhName) mhName.textContent = nama;
-    if (fName) fName.textContent = nama;
-    document.title = nama;
+    // Kemaskini warna tema (header, side menu, kotak selamat datang & butang)
+    const themeColor = appSettings.theme_color || '#360b45';
+    document.documentElement.style.setProperty('--theme-bg', themeColor);
+    const setThemeColor = document.getElementById('set_theme_color');
+    const setThemeColorText = document.getElementById('set_theme_color_text');
+    if (setThemeColor) setThemeColor.value = themeColor;
+    if (setThemeColorText) setThemeColorText.value = themeColor;
 
     // Kemaskini manifest.json & ikon aplikasi mudah alih secara dinamik
     updatePwaManifest(nama, appSettings.logo_base64);
@@ -693,26 +694,25 @@
     const file = e.target.files[0];
     if (!file) return;
     compressImageFile(file, type === 'logo' ? 300 : 1280, 0.8, function(base64) {
-      if (type === 'logo') {
-        appSettings.logo_base64 = base64;
-      } else {
-        appSettings.bg_base64 = base64;
-      }
-      applyAppSettingsToUI();
-    });
+  function previewThemeColor(hex) {
+    document.documentElement.style.setProperty('--theme-bg', hex);
+    const textInp = document.getElementById('set_theme_color_text');
+    if (textInp) textInp.value = hex;
   }
 
-  function clearSettingImage(type) {
-    if (type === 'logo') {
-      appSettings.logo_base64 = '';
-      const inp = document.getElementById('set_logo_input');
-      if (inp) inp.value = '';
-    } else {
-      appSettings.bg_base64 = '';
-      const inp = document.getElementById('set_bg_input');
-      if (inp) inp.value = '';
+  function syncThemeColorFromText(val) {
+    const clean = val.trim();
+    if (/^#[0-9a-fA-F]{6}$/.test(clean)) {
+      document.documentElement.style.setProperty('--theme-bg', clean);
+      const picker = document.getElementById('set_theme_color');
+      if (picker) picker.value = clean;
     }
-    applyAppSettingsToUI();
+  }
+
+  function resetThemeColor() {
+    previewThemeColor('#360b45');
+    const picker = document.getElementById('set_theme_color');
+    if (picker) picker.value = '#360b45';
   }
 
   function submitFormTetapan(e) {
@@ -722,6 +722,7 @@
       masa_perjumpaan: document.getElementById('set_masa_perjumpaan').value.trim() || '2:00 - 4:00 Petang',
       logo_base64: appSettings.logo_base64 || '',
       bg_base64: appSettings.bg_base64 || '',
+      theme_color: (document.getElementById('set_theme_color') || {}).value || '#360b45',
       admin_id: document.getElementById('set_admin_id').value.trim(),
       admin_pass: document.getElementById('set_admin_pass').value.trim()
     };

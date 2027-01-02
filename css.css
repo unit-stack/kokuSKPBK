@@ -143,17 +143,19 @@
     width: 100% !important;
   }
 
-  /* Gaya paparan Senarai Murid Berdaftar seragam seperti Senarai Guru Penasihat */
-  #view-murid > div {
-    width: 100% !important;
-    max-width: 100% !important;
+  / Gaya paparan Senarai Murid Berdaftar seragam seperti Senarai Guru Penasihat */
+  #view-murid > div,
+  #view-guru > div {
+  width: 100% !important;
+  max-width: 100% !important;
   }
 
-  #view-murid .card-shadow {
-    width: 100% !important;
+  #view-murid .card-shadow,
+  #view-guru .card-shadow {
+  width: 100% !important;
   }
 
-  #view-murid .lg\:col-span-8 > div:first-child,
+  #view-murid .lg:col-span-8 > div:first-child,
   #view-guru .lg\:col-span-8 > div:first-child {
     align-items: center !important;
     justify-content: space-between !important;
